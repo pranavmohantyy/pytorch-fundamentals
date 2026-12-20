@@ -4,7 +4,7 @@ import torch.optim as optim
 
 # Create some sample data
 x = torch.randn(100, 1) * 10
- y = 2 * x + 1 + torch.randn(100, 1) * 2
+y = 2 * x + 1 + torch.randn(100, 1) * 2
 
 # Manual SGD
 learning_rate = 0.01
