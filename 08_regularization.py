@@ -41,32 +41,3 @@ for epoch in range(n_epochs):
     loss = criterion(y_train_pred, y_train)
     loss.backward()
     optimizer.step()
-    train_loss.append(loss.item())
-    model_dropout.eval()
-    with torch.no_grad():
-        y_val_pred = model_dropout(x_val)
-        val_loss.append(criterion(y_val_pred, y_val).item())
-
-# Train model without dropout
-model_no_dropout = MLP()
-optimizer = optim.SGD(model_no_dropout.parameters(), lr=0.01)
-train_loss_no_dropout = []
-val_loss_no_dropout = []
-
-for epoch in range(n_epochs):
-    model_no_dropout.train()
-    optimizer.zero_grad()
-    y_train_pred = model_no_dropout(x_train)
-    loss = criterion(y_train_pred, y_train)
-    loss.backward()
-    optimizer.step()
-    train_loss_no_dropout.append(loss.item())
-    model_no_dropout.eval()
-    with torch.no_grad():
-        y_val_pred = model_no_dropout(x_val)
-        val_loss_no_dropout.append(criterion(y_val_pred, y_val).item())
-
-print("Train loss with dropout:", train_loss)
-print("Validation loss with dropout:", val_loss)
-print("Train loss without dropout:", train_loss_no_dropout)
-print("Validation loss without dropout:", val_loss_no_dropout)

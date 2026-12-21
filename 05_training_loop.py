@@ -5,7 +5,7 @@ from sklearn.model_selection import train_test_split
 
 # Create some sample data
 x = torch.randn(100, 1) * 10
- y = 2 * x + 1 + torch.randn(100, 1) * 2
+y = 2 * x + 1 + torch.randn(100, 1) * 2
 
 # Train/val split
 x_train, x_val, y_train, y_val = train_test_split(x, y, test_size=0.2)
