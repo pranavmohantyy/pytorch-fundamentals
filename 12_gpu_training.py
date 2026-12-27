@@ -19,25 +19,19 @@ class MLP(nn.Module):
     def forward(self, x):
         return self.fc2(torch.relu(self.fc1(x)))
 
-# Check if GPU is available
 device = "cuda" if torch.cuda.is_available() else "cpu"
 model = MLP().to(device)
 
 criterion = nn.MSELoss()
 optimizer = optim.SGD(model.parameters(), lr=0.01)
-
 n_epochs = 100
-start_time = time.time()
 
 for epoch in range(n_epochs):
     model.train()
     optimizer.zero_grad()
-    inputs = x_train.to(device)
-    targets = y_train.to(device)
-    outputs = model(inputs)
-    loss = criterion(outputs, targets)
+    y_pred = model(x_train.to(device))
+    loss = criterion(y_pred, y_train.to(device))
     loss.backward()
     optimizer.step()
-
-end_time = time.time()
-print(f"Training time: {end_time - start_time:.2f} seconds")
+    if (epoch + 1) % 10 == 0:
+        print(f'Epoch [{epoch + 1}/{n_epochs}] - Loss: {loss.item():.4f}')

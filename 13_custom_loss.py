@@ -19,6 +19,7 @@ class DiceLoss(torch.nn.Module):
         self.smooth = smooth
 
     def forward(self, inputs, targets):
-        inputs = F.sigmoid(inputs)
+        inputs = torch.sigmoid(inputs)
         intersection = (inputs * targets).sum()
-        return 1 - (2. * intersection + self.smooth) / (inputs.sum() + targets.sum() + self.smooth)
+        dice = (2. * intersection + self.smooth) / (inputs.sum() + targets.sum() + self.smooth)
+        return 1 - dice
